@@ -17,8 +17,12 @@ project:
     The proof handles the zero-mass case directly, normalizes positive-mass
     nonnegative L^2 functions to a unit-mass density h on [-1/4, 1/4] with an
     upper bound Omega on the normalized autoconvolution (discharging Omega > 2
-    immediately since 2 > 143/100), certifies 216 exact discrete-step Fourier
-    endpoint bounds (M345EndpointCore/Data/Endpoint.lean), and closes the
+    immediately since 2 > 143/100), certifies 15 distinct endpoint Fourier-moment
+    inequalities (epSpec0..epSpec14 in M345EndpointData.lean, derived in
+    M345EndpointCore.lean and M345Endpoint.lean from integer polynomial
+    certificates for pointwise trigonometric minorants combined with
+    continuous integral estimates, and applied in 101 weighted applications
+    across the 47 leaf closures via runEndpoints_sound), and closes the
     remaining 11D sine-moment domain at Omega <= 143/100 in 47 leaves
     (C1aLowerBound/A1/Cert1430/Main.lean: 321 zero-Mathlib leaf shards in 3
     balanced build lanes + Main, 346 Lean files total, 66 MB) via a 10-level
@@ -47,7 +51,7 @@ classification:
     - "05B10"
 
 sources:
-  - title: "Lower bound C1a >= 143/100 for the Sidon autocorrelation constant via M345 V4 Fourier-moment Fejer-Riesz SDP, 216 discrete-step Fourier endpoint bounds, and 47-leaf 11D branch-and-bound certificates"
+  - title: "Lower bound C1a >= 143/100 for the Sidon autocorrelation constant via M345 V4 Fourier-moment Fejer-Riesz SDP, 15 certified Fourier-moment endpoint inequalities, and 47-leaf 11D branch-and-bound certificates"
     authors:
       - "Pavel Akhtyamov"
     type: "original-proof"
@@ -58,8 +62,11 @@ sources:
       via unweighted/weighted Parseval, base, box-weighted, and matrix Hermitian
       Toeplitz Fejer-Riesz PSD certificates (T_f, T_nu, 200*(143/100 - T_g)),
       coupled moment matrices (C_ab - M_ab, M_master, Schur/Parseval matrix
-      blocks), 3D SOCP cones, 216 verified discrete-step Fourier endpoint bounds,
-      and 47-leaf 11D sine-moment binary branch-and-bound kernel verification
+      blocks), 3D SOCP cones, 15 distinct certified endpoint Fourier-moment
+      inequalities (derived from certified pointwise trigonometric minorants
+      and continuous integral estimates, used in 101 weighted applications across
+      the 47 leaf closures), and 47-leaf 11D sine-moment binary branch-and-bound
+      kernel verification
       (321 zero-Mathlib shards in 3 balanced build lanes + Main, 66 MB) via
       decide +kernel, improving on 1.2748, 1.2802, 1.292, 1.30, 1.31, 1.3115,
       1.35, 1.37, 1.38, 1.40, and the unformalized 1.36028952297 bound ([Asm2026]).
@@ -153,8 +160,10 @@ automation:
         Antigravity with Gemini 4 Neon.
       prompting_notes: >-
         Human-directed proof engineering: formulating the M345 V4 Fourier-moment
-        Fejer-Riesz SDP relaxation combined with 216 exact discrete-step Fourier
-        endpoint inequalities, building the verified 10-level 4-way trie + QTrie2
+        Fejer-Riesz SDP relaxation combined with 15 distinct certified endpoint
+        Fourier-moment inequalities (proved via certified pointwise trigonometric
+        minorants and continuous integral estimates, applied 101 times with
+        weights across 47 leaves), building the verified 10-level 4-way trie + QTrie2
         + B96 Kronecker-SWAR + 16-bucket zero-Trie.add stream kernel verifier
         (15 M345* modules: 12 core verifier + 3 endpoint modules), and generating
         and sharding the 47-leaf 1.43 branch-and-bound certificate (Cert1430:
@@ -193,7 +202,7 @@ alignment:
       module: "Solution"
       status: "proved"
       note: "Proves (143 / 100 : ℝ) ≤ Constant1a.C1a from C1aLower.A1.Cert1430.c1a_ge_143_div_100 in C1aLowerBound/A1/Cert1430/Main.lean."
-    - source: "Internal M345 V4 Fourier-moment Fejer-Riesz SDP + discrete-step endpoint lower bound theorem C1a >= 143/100"
+    - source: "Internal M345 V4 Fourier-moment Fejer-Riesz SDP + 15 certified endpoint inequalities lower bound theorem C1a >= 143/100"
       lean: "C1aLower.A1.Cert1430.c1a_ge_143_div_100"
       module: "C1aLowerBound.A1.Cert1430.Main"
       status: "proved"
