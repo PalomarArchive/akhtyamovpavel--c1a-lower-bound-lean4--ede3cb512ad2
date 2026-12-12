@@ -9,21 +9,26 @@ project:
     constant C1a), improving on 1.2748 (Matolcsi-Vinuesa 2010), 1.2802
     (Ivanisvili-Xie 2026), 1.292 (Piterbarg-Bajaj-Vincent 2026), the author's
     earlier Lean 4 bounds 13/10 = 1.30 (PALOMAR-2026-11-27-000088 v1),
-    131/100, 13115/10000, 135/100, 137/100, 138/100, and 140/100 = 1.40, as well
-    as the unformalized 1.36028952297* bound ([Asm2026]). The statement surface in
+    131/100 (v2), 13115/10000, 135/100, 137/100, 138/100 (v3), and 140/100 = 1.40,
+    as well as the unformalized 1.36028952297 bound ([Asm2026]). The statement surface in
     Challenge.lean uses only canonical Mathlib and reproduces verbatim the L^2
     definition of Constant1a.C1a from FormalConjectures
     (FormalConjectures/OptimizationConstants/1a.lean, commit 9097e2f90e66).
-    The proof reduces an arbitrary nonnegative square-integrable function to a
-    normalized density h on [-1/4, 1/4] with Omega = sup (h * h) in [1, 2],
-    certifies 216 exact discrete-step Fourier endpoint bounds (M345EndpointData.lean),
-    and closes the entire 11D sine-moment domain at Omega <= 143/100 in 47 leaves
-    (C1aLowerBound/A1/Cert1430/Main.lean: 321 zero-Mathlib shards in 3 balanced
-    build lanes + Main, 66 MB) via a 10-level 4-way trie (base-31 deg4 keys) +
-    QTrie2 coalescing + B96 Kronecker-SWAR + 16-bucket zero-Trie.add stream
-    kernel verifier (M345*, 13 modules) checked in Lean's kernel with decide +kernel
-    and independently audited with leanchecker and nanoda_bin using only standard
-    axioms (propext, Quot.sound, Classical.choice).
+    The proof handles the zero-mass case directly, normalizes positive-mass
+    nonnegative L^2 functions to a unit-mass density h on [-1/4, 1/4] with an
+    upper bound Omega on the normalized autoconvolution (discharging Omega > 2
+    immediately since 2 > 143/100), certifies 216 exact discrete-step Fourier
+    endpoint bounds (M345EndpointCore/Data/Endpoint.lean), and closes the
+    remaining 11D sine-moment domain at Omega <= 143/100 in 47 leaves
+    (C1aLowerBound/A1/Cert1430/Main.lean: 321 zero-Mathlib leaf shards in 3
+    balanced build lanes + Main, 346 Lean files total, 66 MB) via a 10-level
+    4-way trie (base-31 deg4 keys) + QTrie2 coalescing + B96 Kronecker-SWAR +
+    16-bucket zero-Trie.add stream kernel verifier (15 M345* modules: 12 core
+    verifier modules + 3 endpoint modules) checked in Lean's kernel via
+    decide +kernel using only standard axioms (propext, Quot.sound, Classical.choice).
+    Author-side local checks (lake build, leanexport, nanoda_bin 0.4.17 on Lean
+    v4.35.0-rc2) passed on the Lean proof at commit 72d41a0e (whose Lean files are
+    unchanged here); Palomar's independent verification results are recorded separately.
   authors:
     - "Pavel Akhtyamov"
   license: "Apache-2.0"
@@ -57,7 +62,7 @@ sources:
       and 47-leaf 11D sine-moment binary branch-and-bound kernel verification
       (321 zero-Mathlib shards in 3 balanced build lanes + Main, 66 MB) via
       decide +kernel, improving on 1.2748, 1.2802, 1.292, 1.30, 1.31, 1.3115,
-      1.35, 1.37, 1.38, 1.40, and the unformalized 1.36028952297* bound ([Asm2026]).
+      1.35, 1.37, 1.38, 1.40, and the unformalized 1.36028952297 bound ([Asm2026]).
   - title: "Lower bound C1a >= 13/10 for the Sidon autocorrelation constant via a 5-tent Bochner-admissible kernel and Fejer-Riesz certificate"
     authors:
       - "Pavel Akhtyamov"
@@ -151,9 +156,10 @@ automation:
         Fejer-Riesz SDP relaxation combined with 216 exact discrete-step Fourier
         endpoint inequalities, building the verified 10-level 4-way trie + QTrie2
         + B96 Kronecker-SWAR + 16-bucket zero-Trie.add stream kernel verifier
-        (M345*, 13 modules), and generating and sharding the 47-leaf 1.43
-        branch-and-bound certificate (Cert1430: 321 zero-Mathlib shards in 3
-        balanced lanes + Main, 66 MB) for decide +kernel and nanoda_bin
+        (15 M345* modules: 12 core verifier + 3 endpoint modules), and generating
+        and sharding the 47-leaf 1.43 branch-and-bound certificate (Cert1430:
+        321 zero-Mathlib leaf shards in 3 balanced lanes + Main, 346 Lean files
+        total, 66 MB) for decide +kernel and nanoda_bin
         verification in Lean 4.
   notes: >-
     Pavel Akhtyamov directed the mathematical strategy, certificate design, and
@@ -171,9 +177,12 @@ review:
   status: "self-assessed"
   reviewers: []
   notes: >-
-    Verified locally with lake build, leanexport, and nanoda_bin 0.4.17 on Lean
-    v4.35.0-rc2, with zero sorry outside Challenge.lean and only standard axioms,
-    audited by Pavel Akhtyamov when updating the Palomar submission. No
+    Author-side local checks passed with lake build, leanexport, and nanoda_bin
+    0.4.17 on Lean v4.35.0-rc2 at commit 72d41a0e (all Lean source files are
+    identical in this commit; only README.md and formalization.yaml were refined
+    for documentation precision), with zero sorry outside Challenge.lean and only
+    standard axioms. Palomar Preflight CI also passed on 72d41a0e; Palomar's own
+    submission verification is reported separately by the registry. No
     independent human referee report has been completed.
 
 alignment:
